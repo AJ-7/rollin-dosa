@@ -231,10 +231,12 @@
       .price { color: var(--orange); font-size: 14px; font-weight: 700; white-space: nowrap; }
       .dish p { min-height: 39px; margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
       .menu-footnote { margin: 24px 0 0; color: var(--muted); font-size: 10px; }
-      .image-credits { margin-top: 15px; color: var(--muted); font-size: 10px; }
-      .image-credits summary { color: var(--green); font-weight: 700; cursor: pointer; }
-      .image-credits ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 22px; margin: 12px 0 0; padding-left: 17px; line-height: 1.65; }
-      .image-credits a { text-decoration: underline; text-underline-offset: 2px; }
+      .allergen-guide { margin-top: 18px; padding: 20px; border: 1px solid #e6e1d6; border-radius: 10px; background: white; }
+      .allergen-guide h3 { margin-bottom: 7px; font: 700 19px var(--serif); }
+      .allergen-warning { margin-bottom: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+      .allergen-guide ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 15px 0 0; padding-left: 17px; }
+      .allergen-guide li { color: var(--muted); font-size: 11px; line-height: 1.55; }
+      .allergen-guide li strong { color: var(--ink); }
 
       .story-section { padding: 0; background: #e9eee4; }
       .story {
@@ -367,7 +369,7 @@
         .dish-body { align-self: center; }
         .dish h3 { font-size: 16px; }
         .dish p { min-height: 0; }
-        .image-credits ul { grid-template-columns: 1fr; }
+        .allergen-guide ul { grid-template-columns: 1fr; }
         .contact-inner { align-items: start; flex-direction: column; gap: 17px; }
         .footer-inner { flex-direction: column; gap: 8px; }
       }
@@ -520,14 +522,22 @@
               </div>
             </article>
           </div>
-          <p class="menu-footnote">Sample menu and prices for demo purposes. Ask us about allergens before ordering; dishes may contain or come into contact with allergens.</p>
-          <details class="image-credits">
-            <summary>Photo credits &amp; licences</summary>
-            <p>Credits and licences are listed below for externally sourced photos.</p>
+          <p class="menu-footnote">Sample menu and prices for demo purposes. Review the allergen examples below and confirm actual ingredients before serving.</p>
+          <section class="allergen-guide" aria-labelledby="allergen-title">
+            <h3 id="allergen-title">Potential allergens by menu item</h3>
+            <p class="allergen-warning">Demo examples only—not verified against actual recipes, supplier labels, or kitchen cross-contact. Confirm all ingredients and handling before serving; do not rely on this guide for allergy safety.</p>
             <ul>
-              <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/201294994" target="_blank" rel="noreferrer">Podi Dosa</a> by Manukrishnan80 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a></li>
+              <li><strong>Masala dosa:</strong> Milk if cooked with ghee; mustard if used in the potato masala.</li>
+              <li><strong>Ghee roast dosa:</strong> Milk (ghee); possible mustard in sambar or condiments.</li>
+              <li><strong>Gunpowder podi dosa:</strong> Possible sesame or peanuts in podi; milk if cooked with ghee.</li>
+              <li><strong>Pazham pori:</strong> Wheat (gluten) in batter; possible egg or milk depending on the recipe.</li>
+              <li><strong>Parippu vada:</strong> Check seasoning and shared-fryer cross-contact, including mustard, wheat, milk, or egg.</li>
+              <li><strong>Uzhunnu vada:</strong> Check seasoning and shared-fryer cross-contact, including mustard, wheat, milk, or egg.</li>
+              <li><strong>Chicken samosa:</strong> Wheat (gluten) in pastry; possible egg, milk, soya, mustard, or sesame in pastry or filling.</li>
+              <li><strong>Kerala chicken cutlet:</strong> Wheat (gluten) in breadcrumbs; possible egg, milk, soya, or mustard in coating or filling.</li>
+              <li><strong>Cardamom tea:</strong> Milk; soya if prepared with a soya drink.</li>
             </ul>
-          </details>
+          </section>
         </div>
       </section>
 
