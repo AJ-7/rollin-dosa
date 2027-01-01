@@ -75,9 +75,17 @@
         justify-content: space-between;
         border-bottom: 1px solid rgb(255 255 255 / 28%);
       }
-      .brand { display: flex; align-items: center; gap: 12px; max-width: 470px; }
-      .brand-mark { display: block; width: 94px; height: auto; flex: 0 0 auto; }
-      .brand-tagline { max-width: 250px; font: 600 10px/1.35 var(--sans); letter-spacing: .02em; }
+      .brand {
+        display: flex;
+        width: 270px;
+        max-width: calc(100% - 44px);
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        text-align: center;
+      }
+      .brand-mark { display: block; width: 112px; height: auto; flex: 0 0 auto; }
+      .brand-tagline { max-width: 270px; color: var(--yellow); font: italic 600 11px/1.3 var(--serif); }
       .nav-links { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 600; }
       .nav-links a:not(.nav-cta) { color: rgb(255 255 255 / 86%); transition: color .2s; }
       .nav-links a:not(.nav-cta):hover { color: var(--yellow); }
@@ -306,13 +314,13 @@
         .wrap { width: min(100% - 36px, 560px); }
         header { top: 37px; }
         .nav { min-height: 70px; }
-        .brand { max-width: calc(100% - 44px); gap: 8px; }
-        .brand-mark { width: 84px; }
-        .brand-tagline { max-width: 190px; font-size: 9px; }
+        .brand { width: 260px; gap: 2px; }
+        .brand-mark { width: 100px; }
+        .brand-tagline { max-width: 260px; font-size: 10px; }
         .menu-toggle { display: block; }
         .nav-links {
           position: absolute;
-          top: 70px;
+          top: 100px;
           right: 0;
           left: 0;
           display: none;
@@ -347,9 +355,9 @@
       @media (max-width: 470px) {
         .wrap { width: calc(100% - 32px); }
         .topbar { font-size: 9px; letter-spacing: .08em; }
-        .brand { gap: 7px; }
-        .brand-mark { width: 76px; }
-        .brand-tagline { max-width: 150px; font-size: 8px; }
+        .brand { width: 260px; }
+        .brand-mark { width: 84px; }
+        .brand-tagline { max-width: 244px; }
         .hero { min-height: 590px; }
         .hero h1 { font-size: 48px; }
         .hero-copy { font-size: 13px; }
