@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Find The Rolling Dosa, a Kerala-inspired food truck bringing dosas, fritters and cardamom tea to Ireland.">
+    <title>The Rolling Dosa — Kerala street food, Ireland</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --green: #183c32;
+        --green-light: #315d4c;
+        --cream: #f7f3e8;
+        --paper: #fffdf7;
+        --orange: #e9713a;
+        --yellow: #f0c550;
+        --ink: #20342c;
+        --muted: #6d766d;
+        --serif: "Playfair Display", Georgia, serif;
+        --sans: "DM Sans", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--orange);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before { width: 22px; height: 2px; background: currentColor; content: ""; }
+
+      .topbar {
+        position: relative;
+        z-index: 3;
+        background: var(--green);
+        color: #fff8e9;
+        text-align: center;
+        padding: 9px 16px;
+        font-size: 11px;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+      .topbar strong { color: var(--yellow); }
+      header {
+        position: absolute;
+        z-index: 2;
+        top: 38px;
+        left: 0;
+        width: 100%;
+        color: white;
+      }
+      .nav {
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgb(255 255 255 / 28%);
+      }
+      .brand { display: flex; align-items: center; gap: 11px; }
+      .brand-mark { display: block; width: 46px; height: 46px; flex: 0 0 auto; }
+      .brand-name { font: 700 20px/1 var(--serif); letter-spacing: -.03em; }
+      .brand-name small {
+        display: block;
+        margin-top: 6px;
+        font: 600 8px/1 var(--sans);
+        letter-spacing: .22em;
+        text-transform: uppercase;
+      }
+      .nav-links { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 600; }
+      .nav-links a:not(.nav-cta) { color: rgb(255 255 255 / 86%); transition: color .2s; }
+      .nav-links a:not(.nav-cta):hover { color: var(--yellow); }
+      .nav-cta {
+        border: 1px solid rgb(255 255 255 / 65%);
+        border-radius: 99px;
+        padding: 12px 19px;
+        transition: background .2s, color .2s;
+      }
+      .nav-cta:hover { background: white; color: var(--green); }
+      .menu-toggle {
+        display: none;
+        padding: 8px;
+        border: 0;
+        background: transparent;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: 650px;
+        align-items: center;
+        overflow: hidden;
+        background: #394b35 url("assets/dishes/masala-dosa.jpg") center 55% / cover;
+        color: white;
+      }
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgb(13 34 27 / 83%) 0%, rgb(13 34 27 / 59%) 46%, rgb(13 34 27 / 8%) 100%);
+        content: "";
+      }
+      .hero-inner { position: relative; z-index: 1; padding-top: 75px; }
+      .hero .eyebrow { color: var(--yellow); }
+      h1, h2, h3, p { margin-top: 0; }
+      .hero h1 {
+        max-width: 650px;
+        margin: 20px 0 17px;
+        font: 700 clamp(46px, 6.8vw, 82px)/1.02 var(--serif);
+        letter-spacing: -.045em;
+      }
+      .hero h1 em { color: var(--yellow); font-style: normal; }
+      .hero-copy { max-width: 430px; margin-bottom: 29px; color: rgb(255 255 255 / 83%); font-size: 15px; line-height: 1.8; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 99px;
+        background: var(--orange);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        transition: transform .2s, background .2s;
+      }
+      .button:hover { transform: translateY(-2px); background: #d65f2a; }
+      .button .arrow { font-size: 17px; line-height: 1; }
+      .hero-note {
+        position: absolute;
+        right: max(24px, calc((100% - 1120px) / 2));
+        bottom: 45px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: white;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .hero-note span:first-child { color: var(--yellow); font-size: 20px; }
+
+      .ticker { overflow: hidden; background: var(--yellow); }
+      .ticker-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+        padding: 15px 0;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .ticker-inner span::after { margin-left: 26px; color: var(--orange); content: "✳"; }
+
+      section { padding: 96px 0; }
+      .section-heading { max-width: 590px; margin-bottom: 38px; }
+      .section-heading h2 {
+        margin: 14px 0 12px;
+        font: 700 clamp(34px, 4vw, 48px)/1.12 var(--serif);
+        letter-spacing: -.035em;
+      }
+      .section-heading p { max-width: 460px; margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+      .menu-section { background: var(--paper); }
+      .menu-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+      .filters { display: flex; gap: 8px; padding-bottom: 4px; }
+      .filter {
+        padding: 9px 15px;
+        border: 1px solid #e6e1d6;
+        border-radius: 99px;
+        background: transparent;
+        color: #5e695f;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .2s;
+      }
+      .filter:hover, .filter[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+      .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 19px; }
+      .dish {
+        overflow: hidden;
+        border: 1px solid #eee9df;
+        border-radius: 11px;
+        background: white;
+        transition: transform .22s, box-shadow .22s;
+      }
+      .dish:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgb(34 49 40 / 8%); }
+      .dish[hidden] { display: none; }
+      .dish-image { position: relative; height: 190px; overflow: hidden; background: #d9c8a9; }
+      .dish-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+      .dish:hover .dish-image img { transform: scale(1.04); }
+      .dish-tag {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        padding: 6px 9px;
+        border-radius: 99px;
+        background: rgb(255 253 247 / 94%);
+        color: var(--green);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .dish-body { padding: 18px 18px 19px; }
+      .dish-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+      .dish h3 { margin-bottom: 8px; font: 700 19px/1.2 var(--serif); }
+      .price { color: var(--orange); font-size: 14px; font-weight: 700; white-space: nowrap; }
+      .dish p { min-height: 39px; margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+      .menu-footnote { margin: 24px 0 0; color: var(--muted); font-size: 10px; }
+      .image-credits { margin-top: 15px; color: var(--muted); font-size: 10px; }
+      .image-credits summary { color: var(--green); font-weight: 700; cursor: pointer; }
+      .image-credits ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 22px; margin: 12px 0 0; padding-left: 17px; line-height: 1.65; }
+      .image-credits a { text-decoration: underline; text-underline-offset: 2px; }
+
+      .story-section { padding: 0; background: #e9eee4; }
+      .story {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 70px;
+        padding-block: 88px;
+      }
+      .story-image {
+        position: relative;
+        min-height: 390px;
+        border-radius: 8px;
+        background: #b8a583 url("assets/dishes/pazham-pori.jpg") center / cover;
+      }
+      .story-stamp {
+        position: absolute;
+        right: -25px;
+        bottom: 26px;
+        display: grid;
+        width: 106px;
+        height: 106px;
+        place-content: center;
+        border: 1px solid rgb(255 255 255 / 60%);
+        border-radius: 50%;
+        background: var(--orange);
+        color: white;
+        text-align: center;
+        transform: rotate(9deg);
+      }
+      .story-stamp strong { font: 700 22px var(--serif); }
+      .story-stamp span { margin-top: 4px; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+      .story-copy h2 { margin: 13px 0 16px; font: 700 clamp(34px, 4vw, 47px)/1.12 var(--serif); letter-spacing: -.035em; }
+      .story-copy p { margin-bottom: 15px; color: #5f6b61; font-size: 13px; line-height: 1.85; }
+      .story-copy .button { margin-top: 8px; }
+
+      .find-section { background: var(--green); color: white; }
+      .find-section .eyebrow { color: var(--yellow); }
+      .find-section .section-heading { margin-bottom: 31px; }
+      .find-section .section-heading p { color: rgb(255 255 255 / 67%); }
+      .find-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+      .today-card, .schedule-card { border: 1px solid rgb(255 255 255 / 20%); border-radius: 9px; }
+      .today-card {
+        position: relative;
+        min-height: 265px;
+        display: flex;
+        align-items: end;
+        overflow: hidden;
+        background: #58664f url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=80") center / cover;
+      }
+      .today-card::before { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(15 34 27 / 88%), transparent 85%); content: ""; }
+      .today-content { position: relative; padding: 27px 29px; }
+      .today-label { color: var(--yellow); font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+      .today-content h3 { margin: 9px 0 5px; font: 700 30px var(--serif); }
+      .today-content p { margin: 0; color: rgb(255 255 255 / 75%); font-size: 12px; }
+      .today-hours { position: absolute; top: 22px; right: 22px; padding: 8px 11px; border-radius: 99px; background: var(--yellow); color: var(--green); font-size: 10px; font-weight: 700; }
+      .schedule-card { padding: 23px 25px; background: rgb(255 255 255 / 4%); }
+      .schedule-card h3 { margin-bottom: 15px; font: 700 19px var(--serif); }
+      .schedule-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 11px 0; border-top: 1px solid rgb(255 255 255 / 13%); font-size: 11px; }
+      .schedule-row .day { color: rgb(255 255 255 / 63%); }
+      .schedule-row strong { text-align: right; }
+      .schedule-row.today { color: var(--yellow); }
+      .schedule-row.today .day { color: var(--yellow); }
+      .schedule-note { margin: 17px 0 0; color: rgb(255 255 255 / 56%); font-size: 10px; line-height: 1.6; }
+
+      .contact-strip { padding: 33px 0; background: var(--yellow); }
+      .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+      .contact-inner h2 { margin: 0; font: 700 25px var(--serif); }
+      .contact-inner p { margin: 5px 0 0; color: #4a5647; font-size: 11px; }
+      .contact-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+      .contact-link:hover { color: var(--orange); }
+      footer { padding: 24px 0; background: #112d25; color: rgb(255 255 255 / 68%); }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; font-size: 10px; }
+      .footer-inner a { color: white; }
+
+      @media (max-width: 760px) {
+        .wrap { width: min(100% - 36px, 560px); }
+        header { top: 37px; }
+        .nav { min-height: 70px; }
+        .menu-toggle { display: block; }
+        .nav-links {
+          position: absolute;
+          top: 70px;
+          right: 0;
+          left: 0;
+          display: none;
+          align-items: stretch;
+          gap: 0;
+          padding: 8px 18px 17px;
+          background: var(--green);
+        }
+        .nav-links.open { display: flex; flex-direction: column; }
+        .nav-links a { padding: 13px 3px; }
+        .nav-links .nav-cta { margin-top: 7px; padding-inline: 14px; text-align: center; }
+        .hero { min-height: 630px; background-position: 58% center; }
+        .hero::before { background: linear-gradient(90deg, rgb(13 34 27 / 80%), rgb(13 34 27 / 47%)); }
+        .hero-inner { padding-top: 70px; }
+        .hero h1 { max-width: 500px; }
+        .hero-note { right: 20px; bottom: 22px; }
+        .ticker-inner { justify-content: flex-start; }
+        section { padding: 70px 0; }
+        .menu-top { align-items: start; flex-direction: column; gap: 13px; }
+        .filters { max-width: 100%; overflow-x: auto; padding-bottom: 4px; }
+        .filter { flex: 0 0 auto; }
+        .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 13px; }
+        .dish-image { height: 155px; }
+        .dish-body { padding: 14px; }
+        .dish h3 { font-size: 17px; }
+        .story { grid-template-columns: 1fr; gap: 38px; padding-block: 65px; }
+        .story-image { min-height: 310px; margin-right: 17px; }
+        .story-stamp { right: -17px; }
+        .find-grid { grid-template-columns: 1fr; }
+        .today-card { min-height: 235px; }
+      }
+      @media (max-width: 470px) {
+        .wrap { width: calc(100% - 32px); }
+        .topbar { font-size: 9px; letter-spacing: .08em; }
+        .hero { min-height: 590px; }
+        .hero h1 { font-size: 48px; }
+        .hero-copy { font-size: 13px; }
+        .menu-grid { grid-template-columns: 1fr; }
+        .dish { display: grid; grid-template-columns: 39% 1fr; }
+        .dish-image { height: 100%; min-height: 160px; }
+        .dish-body { align-self: center; }
+        .dish h3 { font-size: 16px; }
+        .dish p { min-height: 0; }
+        .image-credits ul { grid-template-columns: 1fr; }
+        .contact-inner { align-items: start; flex-direction: column; gap: 17px; }
+        .footer-inner { flex-direction: column; gap: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"><strong>Céad míle fáilte</strong> &nbsp;·&nbsp; Kerala soul, Irish road</div>
+    <header>
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="The Rolling Dosa home">
+          <img class="brand-mark" src="logo.svg" alt="">
+          <span class="brand-name">The Rolling Dosa<small>Irish welcome · Kerala on wheels</small></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <div class="nav-links">
+          <a href="#menu">Our menu</a>
+          <a href="#story">Our story</a>
+          <a href="#find-us">Find the truck</a>
+          <a class="nav-cta" href="#find-us">Come say hello <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="wrap hero-inner">
+          <span class="eyebrow">From Kerala, with a little Irish drizzle</span>
+          <h1 id="hero-title">Crisp dosas.<br><em>Kerala fritters.</em><br>Cardamom tea.</h1>
+          <p class="hero-copy">A little taste of Kerala on the Irish road: dosas made to order, golden tea-time fritters and our fragrant cardamom chai.</p>
+          <a class="button" href="#menu">Get to know the menu <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note"><span aria-hidden="true">✳</span><span>Made fresh. Served with heart.</span></div>
+      </section>
+
+      <div class="ticker" aria-label="Our food: fragrant, fresh, full of flavour">
+        <div class="wrap ticker-inner">
+          <span>Crisp dosas</span><span>Kerala fritters</span><span>Cardamom chai</span><span>Made fresh to order</span>
+        </div>
+      </div>
+
+      <section class="menu-section" id="menu" aria-labelledby="menu-title">
+        <div class="wrap">
+          <div class="menu-top">
+            <div class="section-heading">
+              <span class="eyebrow">Our Kerala street-food favourites</span>
+              <h2 id="menu-title">Dosa, fritters &amp; cardamom tea.</h2>
+              <p>Golden, crisp dosas made to order, Kerala tea-time fritters, savoury snacks and freshly brewed cardamom chai.</p>
+            </div>
+            <div class="filters" role="group" aria-label="Filter menu by type">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">All plates</button>
+              <button class="filter" type="button" data-filter="dosa" aria-pressed="false">Dosas</button>
+              <button class="filter" type="button" data-filter="fritters" aria-pressed="false">Fritters</button>
+              <button class="filter" type="button" data-filter="snacks" aria-pressed="false">Snacks</button>
+              <button class="filter" type="button" data-filter="tea" aria-pressed="false">Tea</button>
+            </div>
+          </div>
+
+          <div class="menu-grid">
+            <article class="dish" data-kind="dosa">
+              <div class="dish-image">
+                <img src="assets/dishes/masala-dosa.jpg" alt="Masala dosa with spiced potato and chutneys" loading="lazy">
+                <span class="dish-tag">Classic favourite</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Masala dosa</h3><span class="price">€12.50</span></div>
+                <p>Crisp fermented rice-and-lentil crêpe, filled with spiced potato. Served with chutney and sambar.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="dosa">
+              <div class="dish-image">
+                <img src="assets/dishes/ghee-roast-dosa.jpg" alt="Golden ghee roast dosa with chutneys" loading="lazy">
+                <span class="dish-tag">Extra crisp</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Ghee roast dosa</h3><span class="price">€11.50</span></div>
+                <p>Paper-thin dosa roasted golden with ghee, with coconut chutney and sambar.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="dosa">
+              <div class="dish-image">
+                <img src="assets/dishes/podi-dosa.jpg" alt="Podi dosa dusted with roasted lentil spice" loading="lazy">
+                <span class="dish-tag">Spice-kissed</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Gunpowder podi dosa</h3><span class="price">€11.00</span></div>
+                <p>Crisp dosa dusted with roasted lentil-and-chilli podi, with chutney on the side.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="fritters">
+              <div class="dish-image">
+                <img src="assets/dishes/pazham-pori.jpg" alt="Golden pazham pori banana fritters" loading="lazy">
+                <span class="dish-tag">Tea-time treat</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Pazham pori</h3><span class="price">€5.50</span></div>
+                <p>Ripe banana dipped in a lightly spiced batter and fried until golden.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="fritters">
+              <div class="dish-image">
+                <img src="assets/dishes/parippu-vada.jpg" alt="Crispy parippu vada lentil fritters on a banana leaf" loading="lazy">
+                <span class="dish-tag">Savoury &amp; crisp</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Parippu vada</h3><span class="price">€5.00</span></div>
+                <p>Crunchy split-lentil fritters with onion, curry leaves and green chilli.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="fritters">
+              <div class="dish-image">
+                <img src="assets/dishes/uzhunnu-vada.jpg" alt="Uzhunnu vada and parippu vada Kerala fritters" loading="lazy">
+                <span class="dish-tag">Made in small batches</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Uzhunnu vada</h3><span class="price">€5.00</span></div>
+                <p>Fluffy lentil doughnuts, crisp outside and soft in the middle.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="snacks">
+              <div class="dish-image">
+                <img src="assets/dishes/chicken-samosa.jpg" alt="Three golden Kerala chicken samosas on a plate" loading="lazy">
+                <span class="dish-tag">Kozhikode favourite</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Chicken samosa</h3><span class="price">€5.50</span></div>
+                <p>Crisp pastry filled with spiced chicken and potato, inspired by Kozhikode tea-shop snacks.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="snacks">
+              <div class="dish-image">
+                <img src="assets/dishes/chicken-cutlet.jpg" alt="Kerala chicken cutlets served on a plate" loading="lazy">
+                <span class="dish-tag">Crisp &amp; savoury</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Kerala chicken cutlet</h3><span class="price">€5.50</span></div>
+                <p>Spiced chicken and potato croquettes, crumbed and fried until crisp.</p>
+              </div>
+            </article>
+            <article class="dish" data-kind="tea">
+              <div class="dish-image">
+                <img src="assets/dishes/cardamom-tea.jpg" alt="South Indian cardamom chai in steel tumblers" loading="lazy">
+                <span class="dish-tag">Our signature sip</span>
+              </div>
+              <div class="dish-body">
+                <div class="dish-title"><h3>Cardamom tea</h3><span class="price">€3.50</span></div>
+                <p>Kerala-style chai simmered with crushed cardamom and milk. Dairy-free option on request.</p>
+              </div>
+            </article>
+          </div>
+          <p class="menu-footnote">Sample menu and prices for demo purposes. Ask us about allergens before ordering; dishes may contain or come into contact with allergens.</p>
+          <details class="image-credits">
+            <summary>Photo credits &amp; licences</summary>
+            <p>Photos are resized for this demo; each is shared under the licence linked below.</p>
+            <ul>
+              <li><a href="https://commons.wikimedia.org/w/index.php?curid=19553364" target="_blank" rel="noreferrer">Paper Masala Dosa</a> by SteveR- · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a></li>
+              <li><a href="https://commons.wikimedia.org/w/index.php?curid=40836663" target="_blank" rel="noreferrer">Ghee Roast Dosa</a> by Soooji · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/201294994" target="_blank" rel="noreferrer">Podi Dosa</a> by Manukrishnan80 · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a></li>
+              <li><a href="https://pd.w.org/2026/09/2866aacede3dfbf83.29056950.jpeg" target="_blank" rel="noreferrer">Banana fritters, Vallichira</a> by <a href="https://wordpress.org/photos/author/mbigul/" target="_blank" rel="noreferrer">Bigul Malayi</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0 1.0</a></li>
+              <li><a href="https://wordpress.org/photos/photo/5956a21ba3/" target="_blank" rel="noreferrer">Parippu vada</a> by Bigul Malayi · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0 1.0</a></li>
+              <li><a href="https://commons.wikimedia.org/w/index.php?curid=148766725" target="_blank" rel="noreferrer">Uzhunnu Vada and Parippu Vada</a> by Vis M · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></li>
+              <li><a href="https://www.flickr.com/photos/10559879@N00/359315633" target="_blank" rel="noreferrer">Masala Tea and South Indian Filter Coffee</a> by avlxyz · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noreferrer">CC BY-SA 2.0</a></li>
+              <li><a href="https://pd.w.org/2025/04/2616801e2c06402a5.08869385.jpg" target="_blank" rel="noreferrer">Chicken samosas, Kozhikode</a> by <a href="https://wordpress.org/photos/author/mbigul/" target="_blank" rel="noreferrer">Bigul Malayi</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0 1.0</a></li>
+              <li><a href="https://pd.w.org/2026/09/8816ab2c75338df32.02888745-rotated.jpeg" target="_blank" rel="noreferrer">Chicken cutlets</a> by <a href="https://wordpress.org/photos/author/swethabc9/" target="_blank" rel="noreferrer">Swetha B Chandran</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer">CC0 1.0</a></li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="story-section" id="story" aria-labelledby="story-title">
+        <div class="wrap story">
+          <div class="story-image" role="img" aria-label="Pazham pori banana fritters, a Kerala tea-time snack">
+            <div class="story-stamp"><strong>100%</strong><span>Made with heart</span></div>
+          </div>
+          <div class="story-copy">
+            <span class="eyebrow">A bit of Kerala, wherever we park</span>
+            <h2 id="story-title">Recipes with roots.<br>Flavours that travel.</h2>
+            <p>The Rolling Dosa started with a simple idea: bring the food we grew up loving to the places we now call home. Our cooking takes inspiration from Kerala's coast, where spices, coconut and a generous table are part of everyday life.</p>
+            <p>We're a little food truck with a big welcome. Find us at markets, festivals and neighbourhood spots around Ireland.</p>
+            <a class="button" href="#find-us">Find our next stop <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="find-section" id="find-us" aria-labelledby="find-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <span class="eyebrow">Follow the good smells</span>
+            <h2 id="find-title">Where to find us.</h2>
+            <p>We roam around Ireland, bringing lunch plans wherever we go. Here's a sample week — check our socials for the real-time truck location.</p>
+          </div>
+          <div class="find-grid">
+            <div class="today-card">
+              <span class="today-hours">12 — 3 PM</span>
+              <div class="today-content">
+                <span class="today-label">Monday lunch stop · Demo location</span>
+                <h3>St Stephen's Green</h3>
+                <p>Dublin 2 · Just off the south side of the park</p>
+              </div>
+            </div>
+            <div class="schedule-card">
+              <h3>This week's little tour</h3>
+              <div class="schedule-row today"><span class="day">Monday</span><strong>Dublin · St Stephen's Green</strong></div>
+              <div class="schedule-row"><span class="day">Wednesday</span><strong>Galway · Latin Quarter</strong></div>
+              <div class="schedule-row"><span class="day">Friday</span><strong>Cork · Marina Market</strong></div>
+              <div class="schedule-row"><span class="day">Saturday</span><strong>Markets &amp; pop-ups</strong></div>
+              <p class="schedule-note">Sample schedule for the demo. Locations and opening times can change — follow along for updates.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-strip" aria-label="Contact and social media">
+        <div class="wrap contact-inner">
+          <div>
+            <h2>Got a gathering? We'll bring the curry.</h2>
+            <p>Ask us about private events, festivals and catering around Ireland.</p>
+          </div>
+          <a class="contact-link" href="mailto:hello@therollingdosa.ie">hello@therollingdosa.ie <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© <span id="year">2025</span> The Rolling Dosa · Kerala street kitchen</span>
+        <span>Made with a little spice and a lot of heart.</span>
+      </div>
+    </footer>
+
+    <script>
+      const filterButtons = document.querySelectorAll(".filter");
+      const dishes = document.querySelectorAll(".dish");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          dishes.forEach((dish) => {
+            dish.hidden = filter !== "all" && dish.dataset.kind !== filter;
+          });
+        });
+      });
+
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+        navLinks.classList.toggle("open", !isOpen);
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Open navigation");
+          navLinks.classList.remove("open");
+        });
+      });
+
+      document.querySelector("#year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

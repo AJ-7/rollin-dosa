@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">The Rolling Dosa</title>
+  <desc id="description">A golden dosa wheel with shamrock steam and motion lines, joining Irish and Kerala heritage.</desc>
+  <circle cx="64" cy="64" r="59" fill="#183c32" stroke="#f0c550" stroke-width="3"/>
+  <circle cx="64" cy="64" r="53" fill="none" stroke="#f7f3e8" stroke-opacity=".35" stroke-width="1"/>
+  <g fill="#f0c550">
+    <ellipse cx="56" cy="32" rx="7" ry="10" transform="rotate(-35 56 32)"/>
+    <ellipse cx="45" cy="44" rx="7" ry="10" transform="rotate(-80 45 44)"/>
+    <ellipse cx="62" cy="46" rx="7" ry="10" transform="rotate(35 62 46)"/>
+  </g>
+  <path d="M56 48c1 8 8 11 12 15" fill="none" stroke="#f0c550" stroke-linecap="round" stroke-width="3"/>
+  <circle cx="83" cy="72" r="23" fill="#e9713a" stroke="#f7f3e8" stroke-width="3"/>
+  <circle cx="83" cy="72" r="18" fill="none" stroke="#f0c550" stroke-width="2"/>
+  <path d="M70 72c0-7 7-12 14-10 7 2 9 9 5 14-4 5-11 5-14 0-3-4 0-8 4-8 3 0 4 2 4 4" fill="none" stroke="#f7f3e8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M24 69h16M20 78h18" fill="none" stroke="#f0c550" stroke-linecap="round" stroke-width="3"/>
+  <path d="M49 103c11-4 23-5 35-2s18 3 24 0" fill="none" stroke="#f7f3e8" stroke-linecap="round" stroke-width="3"/>
+  <path d="M66 108h30" fill="none" stroke="#e9713a" stroke-linecap="round" stroke-width="3"/>
+</svg>
