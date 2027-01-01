@@ -75,16 +75,9 @@
         justify-content: space-between;
         border-bottom: 1px solid rgb(255 255 255 / 28%);
       }
-      .brand { display: flex; align-items: center; gap: 11px; }
-      .brand-mark { display: block; width: 46px; height: 46px; flex: 0 0 auto; }
-      .brand-name { font: 700 20px/1 var(--serif); letter-spacing: -.03em; }
-      .brand-name small {
-        display: block;
-        margin-top: 6px;
-        font: 600 8px/1 var(--sans);
-        letter-spacing: .22em;
-        text-transform: uppercase;
-      }
+      .brand { display: flex; align-items: center; gap: 12px; max-width: 470px; }
+      .brand-mark { display: block; width: 94px; height: auto; flex: 0 0 auto; }
+      .brand-tagline { max-width: 250px; font: 600 10px/1.35 var(--sans); letter-spacing: .02em; }
       .nav-links { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 600; }
       .nav-links a:not(.nav-cta) { color: rgb(255 255 255 / 86%); transition: color .2s; }
       .nav-links a:not(.nav-cta):hover { color: var(--yellow); }
@@ -313,6 +306,9 @@
         .wrap { width: min(100% - 36px, 560px); }
         header { top: 37px; }
         .nav { min-height: 70px; }
+        .brand { max-width: calc(100% - 44px); gap: 8px; }
+        .brand-mark { width: 84px; }
+        .brand-tagline { max-width: 190px; font-size: 9px; }
         .menu-toggle { display: block; }
         .nav-links {
           position: absolute;
@@ -351,6 +347,9 @@
       @media (max-width: 470px) {
         .wrap { width: calc(100% - 32px); }
         .topbar { font-size: 9px; letter-spacing: .08em; }
+        .brand { gap: 7px; }
+        .brand-mark { width: 76px; }
+        .brand-tagline { max-width: 150px; font-size: 8px; }
         .hero { min-height: 590px; }
         .hero h1 { font-size: 48px; }
         .hero-copy { font-size: 13px; }
@@ -374,8 +373,8 @@
     <header>
       <nav class="nav wrap" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="The Rolling Dosa home">
-          <img class="brand-mark" src="logo.svg" alt="">
-          <span class="brand-name">The Rolling Dosa<small>Irish welcome · Kerala on wheels</small></span>
+          <img class="brand-mark" src="logo.png" alt="The Rolling Dosa food truck logo">
+          <span class="brand-tagline">Bring the authentic flavours of Kerala together with Irish spirit</span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
         <div class="nav-links">
