@@ -77,7 +77,13 @@
       }
       .brand { display: flex; align-items: center; gap: 12px; max-width: calc(100% - 44px); }
       .brand-mark { display: block; width: 94px; height: auto; flex: 0 0 auto; }
-      .brand-name { font: 700 20px/1.1 var(--serif); letter-spacing: -.03em; white-space: nowrap; }
+      .brand-name {
+        color: var(--yellow);
+        font: 800 21px/1.1 var(--serif);
+        letter-spacing: -.04em;
+        text-shadow: 0 1px 8px rgb(0 0 0 / 28%);
+        white-space: nowrap;
+      }
       .nav-links { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 600; }
       .nav-links a:not(.nav-cta) { color: rgb(255 255 255 / 86%); transition: color .2s; }
       .nav-links a:not(.nav-cta):hover { color: var(--yellow); }
