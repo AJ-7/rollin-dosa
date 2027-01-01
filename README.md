@@ -6,7 +6,7 @@ A responsive single-page demo for a Kerala-inspired food truck serving Ireland.
 
 - Dosa varieties, Kerala fritters, cardamom tea, samosa, and chicken cutlet.
 - Interactive menu filters and responsive layout.
-- Locally stored dish photos with credits and licence links.
+- Locally stored dish photos, with credits and licence links for externally sourced images.
 
 ## Run locally
 
@@ -20,6 +20,8 @@ Then open <http://localhost:8000>.
 
 ## GitHub Pages
 
-This is a static site and can be published from the repository's `main` branch and root folder using **Settings > Pages**.
+This static site is published from the repository's `main` branch and root folder.
+
+## Demo content
 
 Menu prices and food-truck locations are illustrative demo content.
