@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#183c32">
-    <meta name="description" content="Find The Rolling Dosa, a Kerala-inspired food truck bringing dosas, fritters and cardamom tea to Ireland.">
-    <title>The Rolling Dosa — Kerala street food, Ireland</title>
+    <meta name="description" content="Find Dosa &amp; Drizzle, a Kerala-inspired food truck bringing dosas, fritters and cardamom tea to Ireland.">
+    <title>Dosa &amp; Drizzle — Kerala street food, Ireland</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -76,7 +76,8 @@
         border-bottom: 1px solid rgb(255 255 255 / 28%);
       }
       .brand { display: flex; align-items: center; gap: 12px; max-width: calc(100% - 44px); }
-      .brand-mark { display: block; width: 94px; height: auto; flex: 0 0 auto; }
+      .brand-mark { display: block; width: 68px; height: 68px; flex: 0 0 auto; }
+      .brand-copy { display: flex; flex-direction: column; gap: 4px; }
       .brand-name {
         color: var(--yellow);
         font: 800 21px/1.1 var(--serif);
@@ -84,6 +85,7 @@
         text-shadow: 0 1px 8px rgb(0 0 0 / 28%);
         white-space: nowrap;
       }
+      .brand-tagline { color: #fff8e9; font: 600 10px/1.3 var(--sans); letter-spacing: .03em; white-space: nowrap; }
       .nav-links { display: flex; align-items: center; gap: 34px; font-size: 12px; font-weight: 600; }
       .nav-links a:not(.nav-cta) { color: rgb(255 255 255 / 86%); transition: color .2s; }
       .nav-links a:not(.nav-cta):hover { color: var(--yellow); }
@@ -315,8 +317,9 @@
         header { top: 37px; }
         .nav { min-height: 70px; }
         .brand { gap: 8px; }
-        .brand-mark { width: 84px; }
-        .brand-name { font-size: 17px; }
+        .brand-mark { width: 56px; height: 56px; }
+        .brand-name { font-size: 18px; }
+        .brand-tagline { font-size: 9px; }
         .menu-toggle { display: block; }
         .nav-links {
           position: absolute;
@@ -356,8 +359,9 @@
         .wrap { width: calc(100% - 32px); }
         .topbar { font-size: 9px; letter-spacing: .08em; }
         .brand { gap: 7px; }
-        .brand-mark { width: 76px; }
-        .brand-name { font-size: 15px; }
+        .brand-mark { width: 50px; height: 50px; }
+        .brand-name { font-size: 16px; }
+        .brand-tagline { font-size: 8px; }
         .hero { min-height: 590px; }
         .hero h1 { font-size: 48px; }
         .hero-copy { font-size: 13px; }
@@ -380,9 +384,12 @@
     <div class="topbar"><strong>Céad míle fáilte</strong> &nbsp;·&nbsp; Kerala soul, Irish road</div>
     <header>
       <nav class="nav wrap" aria-label="Main navigation">
-        <a class="brand" href="#home" aria-label="Rollin Dosa on wheels home">
-          <img class="brand-mark" src="logo.png" alt="The Rolling Dosa food truck logo">
-          <span class="brand-name">Rollin Dosa on wheels</span>
+        <a class="brand" href="#home" aria-label="Dosa &amp; Drizzle home">
+          <img class="brand-mark" src="logo.svg" alt="">
+          <span class="brand-copy">
+            <span class="brand-name">Dosa &amp; Drizzle</span>
+            <span class="brand-tagline">Kerala flavour. Irish spirit. On the move.</span>
+          </span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
         <div class="nav-links">
@@ -547,7 +554,7 @@
           <div class="story-copy">
             <span class="eyebrow">A bit of Kerala, wherever we park</span>
             <h2 id="story-title">Recipes with roots.<br>Flavours that travel.</h2>
-            <p>The Rolling Dosa started with a simple idea: bring the food we grew up loving to the places we now call home. Our cooking takes inspiration from Kerala's coast, where spices, coconut and a generous table are part of everyday life.</p>
+            <p>Dosa &amp; Drizzle started with a simple idea: bring the food we grew up loving to the places we now call home. Our cooking takes inspiration from Kerala's coast, where spices, coconut and a generous table are part of everyday life.</p>
             <p>We're a little food truck with a big welcome. Find us at markets, festivals and neighbourhood spots around Ireland.</p>
             <a class="button" href="#find-us">Find our next stop <span class="arrow" aria-hidden="true">→</span></a>
           </div>
@@ -595,7 +602,7 @@
 
     <footer>
       <div class="wrap footer-inner">
-        <span>© <span id="year">2025</span> The Rolling Dosa · Kerala street kitchen</span>
+        <span>© <span id="year">2025</span> Dosa &amp; Drizzle · Kerala street kitchen</span>
         <span>Made with a little spice and a lot of heart.</span>
       </div>
     </footer>
