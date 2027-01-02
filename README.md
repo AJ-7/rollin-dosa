@@ -1,6 +1,6 @@
-# Dosa & Drizzle
+# The Rolling Dosa
 
-A responsive single-page demo for Dosa & Drizzle, a Kerala-inspired food truck serving Ireland.
+A responsive single-page demo for The Rolling Dosa, a Kerala-inspired food truck serving Ireland.
 
 ## Features
 
