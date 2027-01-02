@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="The Rolling Dosa menu poster: Kerala dosas, fritters and cardamom chai rolling through Ireland.">
+    <title>Menu Poster | The Rolling Dosa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root { color-scheme: light; --green: #183c32; --green-light: #315d4c; --cream: #f7f3e8; --paper: #fffdf7; --orange: #e9713a; --yellow: #f0c550; --ink: #20342c; --muted: #6d766d; --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", sans-serif; --display: "Fredoka", sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #e9eee4; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: inherit; }
+      .screen-nav { width: min(1200px, calc(100% - 32px)); margin: 18px auto 0; display: flex; justify-content: space-between; gap: 16px; color: var(--green); font-size: 13px; }
+      .screen-nav a { font-weight: 700; }
+      .poster { width: min(1200px, calc(100% - 32px)); margin: 14px auto 28px; padding: 18px; border: 7px double var(--yellow); border-radius: 18px; background: var(--cream); box-shadow: 0 16px 40px rgb(24 60 50 / 18%); }
+      .poster-hero { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 22px; min-height: 190px; margin-bottom: 16px; padding: 22px 28px; overflow: hidden; border-radius: 12px; background: linear-gradient(90deg, rgb(13 34 27 / 94%), rgb(13 34 27 / 66%)), url("assets/dishes/hero-dosa.jpg") center 48% / cover; color: white; }
+      .brand-mark { width: 140px; height: 140px; object-fit: contain; }
+      .welcome { margin: 0 0 7px; color: var(--yellow); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+      .poster-hero h1 { margin: 0; color: var(--yellow); font: 700 clamp(38px, 6vw, 68px)/.98 var(--display); letter-spacing: -.035em; }
+      .tagline { margin: 10px 0 0; color: #fff8e9; font-size: clamp(11px, 2vw, 15px); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+      .headline { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 0 2px 11px; }
+      .headline h2 { margin: 0; color: var(--green); font: 700 clamp(23px, 3vw, 32px)/1.1 var(--serif); }
+      .headline p { max-width: 430px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: right; }
+      .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .dish-card { display: grid; grid-template-columns: 37% 1fr; min-height: 154px; overflow: hidden; border: 1px solid #e3ddcf; border-radius: 9px; background: var(--paper); box-shadow: 0 2px 8px rgb(24 60 50 / 6%); }
+      .dish-card img { display: block; width: 100%; height: 100%; min-height: 154px; object-fit: cover; }
+      .dish-copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 10px 11px; }
+      .dish-heading { display: flex; align-items: start; justify-content: space-between; gap: 6px; }
+      .dish-heading h3 { margin: 0; color: var(--green); font: 700 16px/1.1 var(--display); }
+      .price { flex: 0 0 auto; color: var(--orange); font-size: 13px; font-weight: 800; }
+      .dish-copy > p { margin: 6px 0 8px; color: #56635a; font-size: 10px; line-height: 1.42; }
+      .dish-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-top: auto; font-size: 9px; }
+      .diet { padding: 3px 7px; border-radius: 99px; background: #e8eee4; color: var(--green); font-weight: 700; }
+      .diet.vegan { background: #e4efe5; }
+      .diet.non-veg { background: #fbe9dc; color: #8c431f; }
+      .calories { color: var(--muted); font-weight: 600; }
+      .poster-notes { display: grid; grid-template-columns: .9fr 1.7fr; gap: 10px; margin-top: 11px; }
+      .menu-note, .allergen-note { margin: 0; padding: 11px 13px; border-radius: 8px; font-size: 9px; line-height: 1.5; }
+      .menu-note { background: #e7ece2; color: #4e5e52; }
+      .allergen-note { border-left: 3px solid var(--orange); background: white; color: #4e5e52; }
+      .allergen-note strong { color: var(--green); }
+      .allergen-note a { color: var(--green); font-weight: 700; }
+      .poster-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 11px; padding: 11px 14px; border-radius: 8px; background: var(--green); color: white; }
+      .poster-footer p { margin: 0; font-size: 11px; font-weight: 600; }
+      .poster-footer a { color: var(--yellow); font-size: 11px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+      @media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dish-card { min-height: 145px; } .dish-card img { min-height: 145px; } }
+      @media (max-width: 620px) { .poster-hero { grid-template-columns: 80px 1fr; min-height: 130px; gap: 12px; padding: 16px; } .brand-mark { width: 76px; height: 76px; } .poster-hero h1 { font-size: clamp(30px, 8vw, 48px); } .headline { align-items: start; flex-direction: column; gap: 6px; } .headline p { text-align: left; } .menu-grid { grid-template-columns: 1fr; } .dish-card { grid-template-columns: 34% 1fr; min-height: 130px; } .dish-card img { min-height: 130px; } .poster-notes { grid-template-columns: 1fr; } .poster-footer { align-items: flex-start; flex-direction: column; } }
+      @page { size: A3 landscape; margin: 8mm; }
+      @media print {
+        body { background: white; }
+        .screen-nav { display: none; }
+        .poster { width: 100%; margin: 0; padding: 4mm; border: 1.2mm double var(--yellow); border-radius: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .poster-hero { grid-template-columns: 34mm 1fr; min-height: 38mm; margin-bottom: 3mm; padding: 3mm 5mm; gap: 4mm; }
+        .brand-mark { width: 31mm; height: 31mm; }
+        .welcome { margin-bottom: 1mm; font-size: 7pt; }
+        .poster-hero h1 { font-size: 31pt; }
+        .tagline { margin-top: 1.5mm; font-size: 8pt; }
+        .headline { margin-bottom: 2mm; }
+        .headline h2 { font-size: 16pt; }
+        .headline p { font-size: 7pt; }
+        .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; }
+        .dish-card { grid-template-columns: 34mm 1fr; min-height: 49mm; border-radius: 1.5mm; box-shadow: none; break-inside: avoid; }
+        .dish-card img { min-height: 49mm; }
+        .dish-copy { padding: 2mm; }
+        .dish-heading h3 { font-size: 10pt; }
+        .price { font-size: 8pt; }
+        .dish-copy > p { margin: 1.5mm 0 2mm; font-size: 6.5pt; line-height: 1.35; }
+        .dish-meta { gap: 1mm 2mm; font-size: 6pt; }
+        .diet { padding: .6mm 1.4mm; }
+        .poster-notes { grid-template-columns: .9fr 1.7fr; gap: 2mm; margin-top: 2mm; }
+        .menu-note, .allergen-note { padding: 2mm 2.5mm; font-size: 6pt; line-height: 1.35; }
+        .poster-footer { margin-top: 2mm; padding: 2mm 3mm; }
+        .poster-footer p, .poster-footer a { font-size: 7pt; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="screen-nav" aria-label="Poster actions"><a href="index.html">← Back to The Rolling Dosa</a><span>Print or save as PDF · A3 landscape</span></nav>
+    <main class="poster">
+      <header class="poster-hero">
+        <img class="brand-mark" src="logo.png?v=rolling" alt="The Rolling Dosa logo">
+        <div>
+          <p class="welcome">Céad míle fáilte · Kerala soul, Irish road</p>
+          <h1>The Rolling Dosa</h1>
+          <p class="tagline">Kerala flavour. Irish spirit. On the move.</p>
+        </div>
+      </header>
+      <section aria-labelledby="menu-title">
+        <div class="headline">
+          <h2 id="menu-title">Crisp dosas. Kerala fritters. Cardamom tea.</h2>
+          <p>A little taste of Kerala on the Irish road: dosas made to order, golden tea-time fritters and our fragrant cardamom chai.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card"><img src="assets/dishes/masala-dosa.jpg" alt="Masala dosa with spiced potato and chutneys"><div class="dish-copy"><div class="dish-heading"><h3>Masala dosa</h3><span class="price">€12.50</span></div><p>Crisp fermented rice-and-lentil crêpe, filled with spiced potato. Served with chutney and sambar.</p><div class="dish-meta"><span class="diet">Vegetarian</span><span class="calories">Approx. 650 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/ghee-roast-dosa.png" alt="Golden rolled dosa served with chutneys"><div class="dish-copy"><div class="dish-heading"><h3>Ghee roast dosa</h3><span class="price">€11.50</span></div><p>Paper-thin dosa roasted golden with ghee, with coconut chutney and sambar.</p><div class="dish-meta"><span class="diet">Vegetarian</span><span class="calories">Approx. 560 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/podi-dosa.jpg" alt="Podi dosa dusted with roasted lentil spice"><div class="dish-copy"><div class="dish-heading"><h3>Gunpowder podi dosa</h3><span class="price">€11.00</span></div><p>Crisp dosa dusted with roasted lentil-and-chilli podi, with chutney on the side.</p><div class="dish-meta"><span class="diet">Vegetarian</span><span class="calories">Approx. 590 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/pazham-pori.jpg" alt="Golden pazham pori banana fritters"><div class="dish-copy"><div class="dish-heading"><h3>Pazham pori</h3><span class="price">€5.50</span></div><p>Ripe banana dipped in a lightly spiced batter and fried until golden.</p><div class="dish-meta"><span class="diet">Vegetarian</span><span class="calories">Approx. 320 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/parippu-vada.jpg" alt="Crispy parippu vada lentil fritters on a banana leaf"><div class="dish-copy"><div class="dish-heading"><h3>Parippu vada</h3><span class="price">€5.00</span></div><p>Crunchy split-lentil fritters with onion, curry leaves and green chilli.</p><div class="dish-meta"><span class="diet vegan">Vegan*</span><span class="calories">Approx. 330 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/uzhunnu-vada.jpg" alt="Golden uzhunnu vada with coconut chutney"><div class="dish-copy"><div class="dish-heading"><h3>Uzhunnu vada</h3><span class="price">€5.00</span></div><p>Fluffy lentil doughnuts, crisp outside and soft in the middle.</p><div class="dish-meta"><span class="diet vegan">Vegan*</span><span class="calories">Approx. 340 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/chicken-samosa.jpg" alt="Golden triangular samosas served with herbs"><div class="dish-copy"><div class="dish-heading"><h3>Chicken samosa</h3><span class="price">€5.50</span></div><p>Crisp pastry filled with spiced chicken and potato, inspired by Kozhikode tea-shop snacks.</p><div class="dish-meta"><span class="diet non-veg">Non-vegetarian</span><span class="calories">Approx. 390 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/chicken-cutlet.jpg" alt="Kerala chicken cutlets served on a plate"><div class="dish-copy"><div class="dish-heading"><h3>Kerala chicken cutlet</h3><span class="price">€5.50</span></div><p>Spiced chicken and potato croquettes, crumbed and fried until crisp.</p><div class="dish-meta"><span class="diet non-veg">Non-vegetarian</span><span class="calories">Approx. 360 kcal / serving</span></div></div></article>
+          <article class="dish-card"><img src="assets/dishes/cardamom-tea.jpg" alt="A cup of cardamom chai with spices on a wooden table"><div class="dish-copy"><div class="dish-heading"><h3>Cardamom tea</h3><span class="price">€3.50</span></div><p>Kerala-style chai simmered with crushed cardamom and milk. Dairy-free option on request.</p><div class="dish-meta"><span class="diet">Vegetarian</span><span class="calories">Approx. 140 kcal / 250 ml</span></div></div></article>
+        </div>
+      </section>
+      <section class="poster-notes" aria-label="Menu and allergen notes">
+        <p class="menu-note">Sample menu and prices for demo purposes. Calorie figures are rough, unverified estimates. Vegan* assumes plant-based ingredients and frying oil.</p>
+        <p class="allergen-note"><strong>Recipe Details &amp; Allergens Information:</strong> Linked recipes are examples; actual ingredients and cross-contact may differ. Ask us about allergens before ordering. <a href="index.html#menu">View the full recipe and allergen guide</a>.</p>
+      </section>
+      <footer class="poster-footer"><p>Find us at markets, festivals and neighbourhood spots around Ireland.</p><a href="mailto:hello@therollingdosa.ie">hello@therollingdosa.ie</a></footer>
+    </main>
+  </body>
+</html>
