@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Privacy information for The Rolling Dosa demo website.">
+    <title>Privacy | The Rolling Dosa</title>
+    <style>
+      :root { color-scheme: light; --green: #183c32; --cream: #f7f3e8; --paper: #fffdf7; --orange: #e9713a; --ink: #20342c; --muted: #68736b; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--cream); color: var(--ink); font-family: Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      a { color: var(--green); }
+      .wrap { width: min(860px, calc(100% - 40px)); margin-inline: auto; }
+      header { background: var(--green); color: white; }
+      .masthead { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; color: #f0c550; font-size: 21px; font-weight: 700; text-decoration: none; }
+      .brand img { width: 92px; height: auto; }
+      .home-link { color: white; font-size: 13px; }
+      main { padding-block: 54px 70px; }
+      .policy { padding: clamp(24px, 5vw, 52px); border: 1px solid #e6e1d6; border-radius: 12px; background: var(--paper); }
+      .eyebrow { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      h1, h2 { font-family: Georgia, serif; }
+      h1 { margin: 12px 0 6px; color: var(--green); font-size: clamp(36px, 7vw, 54px); }
+      .updated { margin: 0 0 28px; color: var(--muted); font-size: 12px; }
+      h2 { margin: 30px 0 9px; color: var(--green); font-size: 21px; }
+      p, li { color: #48564d; font-size: 14px; line-height: 1.75; }
+      li + li { margin-top: 7px; }
+      .notice { margin-top: 28px; padding: 16px 18px; border-left: 3px solid var(--orange); background: #f7f1e4; }
+      .notice p { margin: 0; font-size: 13px; }
+      footer { padding: 22px 0; background: #112d25; color: rgb(255 255 255 / 75%); font-size: 11px; }
+      .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+      .footer-links { display: flex; gap: 18px; }
+      .footer-links a { color: white; }
+      @media (max-width: 560px) { .masthead { min-height: 72px; } .brand { gap: 8px; font-size: 17px; } .brand img { width: 70px; } .footer-inner { align-items: flex-start; flex-direction: column; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap masthead">
+        <a class="brand" href="index.html" aria-label="The Rolling Dosa home"><img src="logo.png?v=rolling" alt=""><span>The Rolling Dosa</span></a>
+        <a class="home-link" href="index.html">Back to home</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="policy">
+        <span class="eyebrow">Website information</span>
+        <h1>Privacy</h1>
+        <p class="updated">Last updated: 2 January 2027</p>
+        <p>This notice describes information that may be processed when you visit The Rolling Dosa website. The site is a static demo: it has no account, checkout, booking or contact form.</p>
+
+        <h2>Information handled by this site</h2>
+        <p>The site does not include its own analytics or advertising code, and it does not save menu-filter choices. Your browser must request the page, images and other files to display them. The hosting provider may process technical details such as your IP address, browser information and request time to deliver and protect the site.</p>
+
+        <h2>Third-party resources</h2>
+        <p>The site loads fonts from Google Fonts and a background photograph from Unsplash. When your browser fetches those resources, the providers may receive technical connection data. Their own privacy notices explain their handling: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>, <a href="https://unsplash.com/privacy" target="_blank" rel="noopener noreferrer">Unsplash</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a> (the hosting platform).</p>
+        <p>This site does not intentionally set tracking cookies or store information in your browser. The hosting or third-party services may use technical mechanisms under their own policies.</p>
+
+        <h2>If you email us</h2>
+        <p>Following the email link opens your email application. If you choose to send a message, the details you include are handled by your email provider and the recipient; this static website does not itself receive or store the message.</p>
+
+        <h2>Questions and real-world use</h2>
+        <p>For a question about this demo, use <a href="mailto:hello@therollingdosa.ie">hello@therollingdosa.ie</a>. This demo does not identify a confirmed legal business operator. Before using the site for a real business, replace or expand this notice with the operator's legal identity and contact details, actual data practices, retention periods, legal bases and information about applicable privacy rights.</p>
+        <div class="notice"><p>This is draft website copy for a demo, not legal advice or a confirmation of compliance. Have it checked and tailored to the real operator and services before launch.</p></div>
+      </article>
+    </main>
+    <footer><div class="wrap footer-inner"><span>The Rolling Dosa · Kerala street kitchen</span><nav class="footer-links" aria-label="Legal"><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms &amp; Conditions</a></nav></div></footer>
+  </body>
+</html>
